@@ -51,6 +51,21 @@ gf180mcu_fd_sc_mcu7t5v0__mux2_2 m_ref_clk_mux(
 	.Z(inner_clk)
 );
 
+`elseif SCL_gf180mcu_fd_sc_mcu9t5v0
+
+gf180mcu_fd_sc_mcu9t5v0__clkinv_1 m_ref_clk_inv(
+	.I(ref_clk),
+	.ZN(ref_clk_inv)
+);
+
+gf180mcu_fd_sc_mcu9t5v0__mux2_2 m_ref_clk_mux(
+	.I0(ref_clk_inv),
+	.I1(ref_clk),
+	.S(clk_phase_sel_q),
+	.Z(inner_clk)
+);
+
+
 `else
 assign ref_clk_inv = ~ref_clk;
 assign inner_clk = clk_phase_sel_q ? ref_clk_inv: ref_clk; 
