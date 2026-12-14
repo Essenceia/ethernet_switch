@@ -51,7 +51,7 @@ gf180mcu_fd_sc_mcu7t5v0__mux2_2 m_ref_clk_mux(
 	.Z(inner_clk)
 );
 
-`elseif SCL_gf180mcu_fd_sc_mcu9t5v0
+`elsif SCL_gf180mcu_fd_sc_mcu9t5v0
 
 gf180mcu_fd_sc_mcu9t5v0__clkinv_1 m_ref_clk_inv(
 	.I(ref_clk),
